@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>QuickTask - Mini Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <a class="brand" href="#" aria-label="QuickTask home" data-testid="brand-home">
+          <span class="brand-mark" aria-hidden="true">Q</span>
+          <span>QuickTask</span>
+        </a>
+        <span class="header-note">A little more focus, every day.</span>
+      </header>
+
+      <section class="task-manager" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">YOUR PERSONAL SPACE</p>
+          <h1 id="page-title">Make room for what matters.</h1>
+          <p class="intro-copy">Capture a task, choose a priority, and take it one step at a time.</p>
+        </div>
+
+        <form class="task-form" id="task-form" novalidate>
+          <div class="field title-field">
+            <label for="task-title">Task title</label>
+            <input
+              id="task-title"
+              name="title"
+              type="text"
+              required
+              maxlength="60"
+              placeholder="What needs to get done?"
+              autocomplete="off"
+              aria-describedby="task-error"
+              data-testid="task-input"
+            >
+            <p class="form-error" id="task-error" role="alert" hidden data-testid="task-error"></p>
+          </div>
+          <div class="field priority-field">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="priority" data-testid="priority-select">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <button class="add-button" type="submit" data-testid="add-button">
+            <span class="plus-icon" aria-hidden="true">+</span>
+            Add task
+          </button>
+        </form>
+
+        <div class="list-heading">
+          <div>
+            <h2>Your tasks</h2>
+            <p class="list-subtitle" id="task-count">A fresh start begins here.</p>
+          </div>
+          <nav class="filters" aria-label="Filter tasks">
+            <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true" data-testid="filter-all">All</button>
+            <button type="button" class="filter-button" data-filter="pending" aria-pressed="false" data-testid="filter-pending">Pending</button>
+            <button type="button" class="filter-button" data-filter="completed" aria-pressed="false" data-testid="filter-completed">Completed</button>
+          </nav>
+        </div>
+
+        <p class="storage-notice" id="storage-notice" role="status" hidden></p>
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+        <div class="empty-state" id="empty-state" data-testid="empty-state">
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <h3 id="empty-title">Your list is clear.</h3>
+          <p id="empty-copy">Add your first task above and build a little momentum.</p>
+        </div>
+      </section>
+
+      <footer class="page-footer">Small steps count. Keep going.</footer>
+    </main>
+  </body>
+</html>
