@@ -1,3 +1,4 @@
+```markdown
 # QuickTask – End-to-End QA Automation & AI Failure Triage
 
 An end-to-end SDLC & STLC showcase project built from scratch: **BRD → Web App Development → Live Deployment → Test Design (Excel) → Playwright POM Framework → CI/CD → AI-Powered Failure Triage**.
@@ -44,3 +45,50 @@ quicktask-qa-project/
 │   └── quicktask.spec.ts           # End-to-end Playwright test suite
 ├── playwright.config.ts            # List, HTML & JSON reporters + trace/video/screenshots
 └── README.md
+```
+
+---
+
+## Key Features
+- **Requirement-to-Test Traceability:** Every automated spec maps back to `docs/BRD.md` and `test-cases/QuickTask_TestCases.xlsx`.
+- **Scalable POM Architecture:** Clean separation of locators, reusable actions, test data, and specs.
+- **Automated AI Failure Triage:** When a test fails, `scripts/triage-failures.mjs` parses `test-results/results.json` along with `pages/QuickTaskPage.ts` and calls the Gemini API to classify failures into:
+  - `LOCATOR_ISSUE`
+  - `TIMEOUT_OR_FLAKINESS`
+  - `ASSERTION_OR_APP_BUG`
+  - `TEST_CODE_OR_SYNTAX_ERROR`
+  
+  It generates a clean Markdown summary at `test-results/ai-failure-report.md` and publishes it to the GitHub Actions job summary.
+
+---
+
+## How to Run Locally
+
+```bash
+# 1. Install dependencies & browsers
+npm install
+npx playwright install chromium
+
+# 2. Run all tests
+npx playwright test
+
+# 3. Open the HTML report
+npx playwright show-report
+```
+
+### Run AI Failure Triage Locally (Optional)
+In Windows **cmd**:
+```cmd
+set GEMINI_API_KEY=your_gemini_api_key
+npx playwright test
+node scripts/triage-failures.mjs
+```
+Then open `test-results/ai-failure-report.md` (press `Ctrl + Shift + V` in VS Code for preview).
+
+*(In GitHub Actions, store your key as a repository secret named `GEMINI_API_KEY` under **Settings → Secrets and variables → Actions**.)*
+
+---
+
+## Acknowledgements
+A heartfelt thank you to **Rahul Shetty** and **Pavan Kumar** for their clear, patient teaching and practical guidance on Playwright and Page Object Model framework design. Their lessons made building a clean, modular automation framework genuinely enjoyable.
+```
