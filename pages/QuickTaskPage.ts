@@ -49,7 +49,7 @@ export class QuickTaskPage extends BasePage {
   }
 
   async deleteTask(title: string): Promise<void> {
-    await this.clickElement(this.taskByTitle(title).getByTestId('delete-button'));
+    await this.clickElement(this.taskByTitle(title).getByTestId('delete-buton'));
   }
 
   async filterTasks(filter: TaskFilter): Promise<void> {

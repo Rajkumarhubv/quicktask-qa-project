@@ -1,115 +1,46 @@
-# QuickTask QA Automation Project
+# QuickTask – End-to-End QA Automation & AI Failure Triage
 
-A recruiter-friendly quality engineering project demonstrating an end-to-end lifecycle: **BRD → Development → Deployment → Test Design → Automation → CI/CD**.
+An end-to-end SDLC & STLC showcase project built from scratch: **BRD → Web App Development → Live Deployment → Test Design (Excel) → Playwright POM Framework → CI/CD → AI-Powered Failure Triage**.
 
-QuickTask is a lightweight Mini Task Manager web application used to practice requirements analysis, test scenario design, Playwright test automation, data-driven testing, and GitHub Pages deployment.
+🔗 **Live App:** https://rajkumarhubv.github.io/quicktask-qa-project/
 
-## Live Application
-
-**[Open QuickTask](https://rajkumarhubv.github.io/quicktask-qa-project/)**
-
-## Project Highlights
-
-- Requirement-based test coverage from the QuickTask Business Requirements Document
-- Page Object Model framework with centralized page-object management
-- Positive, negative, boundary, filter, delete, persistence, and responsive UI tests
-- Excel data-driven test-case reference using `xlsx`
-- HTML and list Playwright reporting
-- Failure screenshots, retained videos, and retry traces
-- Automated deployment to GitHub Pages through GitHub Actions
+---
 
 ## Tech Stack
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (`localStorage` persistence)
+- **Hosting:** GitHub Pages (deployed via GitHub Actions)
+- **Test Design:** Markdown Scenarios & Data-Driven Excel Workbook (`xlsx`)
+- **Automation Framework:** Playwright + TypeScript
+- **Design Pattern:** Page Object Model (POM) with centralized `POManager` & reusable `BasePage`
+- **CI/CD:** GitHub Actions (automated execution, HTML report & artifacts)
+- **AI Failure Triage:** Node.js (`scripts/triage-failures.mjs`) + Google Gemini API (`gemini-3.5-flash-lite`)
 
-| Area | Technology |
-|---|---|
-| Web Application | HTML, CSS, Vanilla JavaScript |
-| Browser Automation | Playwright |
-| Automation Language | TypeScript |
-| Framework Pattern | Page Object Model (POM) |
-| Test Data | Microsoft Excel / `xlsx` package |
-| Deployment | GitHub Pages |
-| CI/CD | GitHub Actions |
+---
 
-## Repository Structure
-
+## Project Structure
 ```text
 quicktask-qa-project/
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml
-├── app/
+├── .github/workflows/
+│   ├── deploy-pages.yml            # Auto-deploys ./app to GitHub Pages
+│   └── playwright.yml              # Runs Playwright tests + AI triage on failure
+├── app/                            # QuickTask web application
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
 ├── docs/
-│   └── BRD.md
-├── pages/
-│   ├── BasePage.ts
-│   ├── QuickTaskPage.ts
-│   └── POManager.ts
+│   └── BRD.md                      # Business Requirements Document (FR-01 to FR-06, NFR-01 to NFR-02)
 ├── test-cases/
-│   ├── test-scenarios.md
-│   └── QuickTask_TestCases.xlsx
-├── tests/
-│   └── quicktask.spec.ts
+│   ├── test-scenarios.md           # High-level test scenarios
+│   └── QuickTask_TestCases.xlsx    # Structured Excel test cases
+├── pages/
+│   ├── BasePage.ts                 # Reusable wait, click, fill & assertion helpers
+│   ├── QuickTaskPage.ts            # Page Object with data-testid locators & actions
+│   └── POManager.ts                # Centralized Page Object Manager
 ├── utils/
-│   └── ExcelReader.ts
-├── playwright.config.ts
-├── package.json
+│   └── ExcelReader.ts              # Reads test data from QuickTask_TestCases.xlsx
+├── scripts/
+│   └── triage-failures.mjs         # AI failure analyzer (Gemini API → Markdown report)
+├── tests/
+│   └── quicktask.spec.ts           # End-to-end Playwright test suite
+├── playwright.config.ts            # List, HTML & JSON reporters + trace/video/screenshots
 └── README.md
-```
-
-## SDLC and STLC Overview
-
-1. **Requirements:** QuickTask functionality and quality expectations are documented in `docs/BRD.md`.
-2. **Development:** The application is implemented in plain HTML, CSS, and JavaScript under `app/`.
-3. **Deployment:** GitHub Actions deploys the `app/` directory to GitHub Pages whenever changes are pushed to `main`.
-4. **Test Design:** High-level scenarios and detailed test cases map to FR-01–FR-06 and NFR-01–NFR-02.
-5. **Automation:** Playwright and TypeScript tests use POM classes and Excel test metadata.
-6. **CI/CD:** The workflow uploads the application artifact and deploys it using official GitHub Pages actions.
-
-## Running Tests Locally
-
-### 1. Install dependencies
-
-```bash
-npm install
-```
-
-### 2. Install a Playwright browser
-
-```bash
-npx playwright install chromium
-```
-
-### 3. Run the test suite
-
-```bash
-npx playwright test
-```
-
-Useful project scripts:
-
-```bash
-npm run test:smoke
-npm run test:chromium
-```
-
-### 4. View the HTML report
-
-```bash
-npx playwright show-report
-```
-
-## Test Design and Automation
-
-- Detailed test cases are maintained in `test-cases/QuickTask_TestCases.xlsx`.
-- The Excel sheet is read through `utils/ExcelReader.ts`.
-- Browser interactions are encapsulated in `pages/QuickTaskPage.ts`.
-- Shared navigation, filling, clicking, text, and visibility operations live in `pages/BasePage.ts`.
-- `pages/POManager.ts` provides centralized page-object initialization.
-- Tests are organized with `test.describe`, lifecycle setup, annotations, tags, and Playwright assertions.
-
-## Acknowledgements
-
-Sincerely thank you to **Rahul Shetty** and **Pavan Kumar SDET** for your patient teaching, clear explanations, and guidance on Playwright, test automation architecture, and Page Object Model framework design. Your educational content has been a meaningful foundation for this project.
